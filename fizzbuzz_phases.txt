@@ -1,0 +1,288 @@
+
+========== TOKEN STATISTICS ==========
+Total number of tokens: 121
+Total number of unique lexemes: 32
+=======================================
+
+
+========== ALL TOKENS ==========
+Token 0: TOKEN VALUE: 'INT'
+line number: 1 TOKEN TYPE: KEYWORD
+Token 1: TOKEN VALUE: 'i'
+line number: 1 TOKEN TYPE: IDENTIFIER
+Token 2: TOKEN VALUE: '='
+line number: 1 TOKEN TYPE: OPERATOR
+Token 3: TOKEN VALUE: '1'
+line number: 1 TOKEN TYPE: INT
+Token 4: TOKEN VALUE: ';'
+line number: 1 TOKEN TYPE: SEPARATOR
+Token 5: TOKEN VALUE: 'WHILE'
+line number: 2 TOKEN TYPE: KEYWORD
+Token 6: TOKEN VALUE: '('
+line number: 2 TOKEN TYPE: SEPARATOR
+Token 7: TOKEN VALUE: 'i'
+line number: 2 TOKEN TYPE: IDENTIFIER
+Token 8: TOKEN VALUE: 'NEQ'
+line number: 2 TOKEN TYPE: COMPARATOR
+Token 9: TOKEN VALUE: '101'
+line number: 2 TOKEN TYPE: INT
+Token 10: TOKEN VALUE: ')'
+line number: 2 TOKEN TYPE: SEPARATOR
+Token 11: TOKEN VALUE: '{'
+line number: 2 TOKEN TYPE: SEPARATOR
+Token 12: TOKEN VALUE: 'INT'
+line number: 3 TOKEN TYPE: KEYWORD
+Token 13: TOKEN VALUE: 'remainderthree'
+line number: 3 TOKEN TYPE: IDENTIFIER
+Token 14: TOKEN VALUE: '='
+line number: 3 TOKEN TYPE: OPERATOR
+Token 15: TOKEN VALUE: 'i'
+line number: 3 TOKEN TYPE: IDENTIFIER
+Token 16: TOKEN VALUE: '%'
+line number: 3 TOKEN TYPE: OPERATOR
+Token 17: TOKEN VALUE: '3'
+line number: 3 TOKEN TYPE: INT
+Token 18: TOKEN VALUE: ';'
+line number: 3 TOKEN TYPE: SEPARATOR
+Token 19: TOKEN VALUE: 'INT'
+line number: 4 TOKEN TYPE: KEYWORD
+Token 20: TOKEN VALUE: 'remainderfive'
+line number: 4 TOKEN TYPE: IDENTIFIER
+Token 21: TOKEN VALUE: '='
+line number: 4 TOKEN TYPE: OPERATOR
+Token 22: TOKEN VALUE: 'i'
+line number: 4 TOKEN TYPE: IDENTIFIER
+Token 23: TOKEN VALUE: '%'
+line number: 4 TOKEN TYPE: OPERATOR
+Token 24: TOKEN VALUE: '5'
+line number: 4 TOKEN TYPE: INT
+Token 25: TOKEN VALUE: ''
+line number: 4 TOKEN TYPE: SEPARATOR
+Token 26: TOKEN VALUE: 'INT'
+line number: 5 TOKEN TYPE: KEYWORD
+Token 27: TOKEN VALUE: 'remainderfifteen'
+line number: 5 TOKEN TYPE: IDENTIFIER
+Token 28: TOKEN VALUE: '='
+line number: 5 TOKEN TYPE: OPERATOR
+Token 29: TOKEN VALUE: 'i'
+line number: 5 TOKEN TYPE: IDENTIFIER
+Token 30: TOKEN VALUE: '%'
+line number: 5 TOKEN TYPE: OPERATOR
+Token 31: TOKEN VALUE: '15'
+line number: 5 TOKEN TYPE: INT
+Token 32: TOKEN VALUE: ';'
+line number: 5 TOKEN TYPE: SEPARATOR
+Token 33: TOKEN VALUE: 'IF'
+line number: 6 TOKEN TYPE: KEYWORD
+Token 34: TOKEN VALUE: ''
+line number: 6 TOKEN TYPE: SEPARATOR
+Token 35: TOKEN VALUE: 'remainderfifteen'
+line number: 6 TOKEN TYPE: IDENTIFIER
+Token 36: TOKEN VALUE: 'NEQ'
+line number: 6 TOKEN TYPE: COMPARATOR
+Token 37: TOKEN VALUE: '0'
+line number: 6 TOKEN TYPE: INT
+Token 38: TOKEN VALUE: ')'
+line number: 6 TOKEN TYPE: SEPARATOR
+Token 39: TOKEN VALUE: '{'
+line number: 6 TOKEN TYPE: SEPARATOR
+Token 40: TOKEN VALUE: 'IF'
+line number: 7 TOKEN TYPE: KEYWORD
+Token 41: TOKEN VALUE: '('
+line number: 7 TOKEN TYPE: SEPARATOR
+Token 42: TOKEN VALUE: 'remainderthree'
+line number: 7 TOKEN TYPE: IDENTIFIER
+Token 43: TOKEN VALUE: 'EQ'
+line number: 7 TOKEN TYPE: COMPARATOR
+Token 44: TOKEN VALUE: '0'
+line number: 7 TOKEN TYPE: INT
+Token 45: TOKEN VALUE: ')'
+line number: 7 TOKEN TYPE: SEPARATOR
+Token 46: TOKEN VALUE: '{'
+line number: 7 TOKEN TYPE: SEPARATOR
+Token 47: TOKEN VALUE: 'WRITE'
+line number: 8 TOKEN TYPE: KEYWORD
+Token 48: TOKEN VALUE: '('
+line number: 8 TOKEN TYPE: SEPARATOR
+Token 49: TOKEN VALUE: 'FIZZ'
+line number: 8 TOKEN TYPE: STRING
+Token 50: TOKEN VALUE: ','
+line number: 8 TOKEN TYPE: SEPARATOR
+Token 51: TOKEN VALUE: '5'
+line number: 8 TOKEN TYPE: INT
+Token 52: TOKEN VALUE: ')'
+line number: 8 TOKEN TYPE: SEPARATOR
+Token 53: TOKEN VALUE: ';'
+line number: 8 TOKEN TYPE: SEPARATOR
+Token 54: TOKEN VALUE: '}'
+line number: 9 TOKEN TYPE: SEPARATOR
+Token 55: TOKEN VALUE: 'IF'
+line number: 10 TOKEN TYPE: KEYWORD
+Token 56: TOKEN VALUE: '('
+line number: 10 TOKEN TYPE: SEPARATOR
+Token 57: TOKEN VALUE: 'remainderfive'
+line number: 10 TOKEN TYPE: IDENTIFIER
+Token 58: TOKEN VALUE: 'EQ'
+line number: 10 TOKEN TYPE: COMPARATOR
+Token 59: TOKEN VALUE: '0'
+line number: 10 TOKEN TYPE: INT
+Token 60: TOKEN VALUE: ')'
+line number: 10 TOKEN TYPE: SEPARATOR
+Token 61: TOKEN VALUE: '{'
+line number: 10 TOKEN TYPE: SEPARATOR
+Token 62: TOKEN VALUE: 'WRITE'
+line number: 11 TOKEN TYPE: KEYWORD
+Token 63: TOKEN VALUE: '('
+line number: 11 TOKEN TYPE: SEPARATOR
+Token 64: TOKEN VALUE: 'BUZZ'
+line number: 11 TOKEN TYPE: STRING
+Token 65: TOKEN VALUE: ','
+line number: 11 TOKEN TYPE: SEPARATOR
+Token 66: TOKEN VALUE: '5'
+line number: 11 TOKEN TYPE: INT
+Token 67: TOKEN VALUE: ')'
+line number: 11 TOKEN TYPE: SEPARATOR
+Token 68: TOKEN VALUE: ';'
+line number: 11 TOKEN TYPE: SEPARATOR
+Token 69: TOKEN VALUE: '}'
+line number: 12 TOKEN TYPE: SEPARATOR
+Token 70: TOKEN VALUE: '}'
+line number: 13 TOKEN TYPE: SEPARATOR
+Token 71: TOKEN VALUE: 'IF'
+line number: 14 TOKEN TYPE: KEYWORD
+Token 72: TOKEN VALUE: '('
+line number: 14 TOKEN TYPE: SEPARATOR
+Token 73: TOKEN VALUE: 'remainderfifteen'
+line number: 14 TOKEN TYPE: IDENTIFIER
+Token 74: TOKEN VALUE: 'EQ'
+line number: 14 TOKEN TYPE: COMPARATOR
+Token 75: TOKEN VALUE: '0'
+line number: 14 TOKEN TYPE: INT
+Token 76: TOKEN VALUE: ')'
+line number: 14 TOKEN TYPE: SEPARATOR
+Token 77: TOKEN VALUE: '{'
+line number: 14 TOKEN TYPE: SEPARATOR
+Token 78: TOKEN VALUE: 'WRITE'
+line number: 15 TOKEN TYPE: KEYWORD
+Token 79: TOKEN VALUE: '('
+line number: 15 TOKEN TYPE: SEPARATOR
+Token 80: TOKEN VALUE: 'FIZZBUZZ'
+line number: 15 TOKEN TYPE: STRING
+Token 81: TOKEN VALUE: ','
+line number: 15 TOKEN TYPE: SEPARATOR
+Token 82: TOKEN VALUE: '9'
+line number: 15 TOKEN TYPE: INT
+Token 83: TOKEN VALUE: ')'
+line number: 15 TOKEN TYPE: SEPARATOR
+Token 84: TOKEN VALUE: ';'
+line number: 15 TOKEN TYPE: SEPARATOR
+Token 85: TOKEN VALUE: '}'
+line number: 16 TOKEN TYPE: SEPARATOR
+Token 86: TOKEN VALUE: 'IF'
+line number: 17 TOKEN TYPE: KEYWORD
+Token 87: TOKEN VALUE: '('
+line number: 17 TOKEN TYPE: SEPARATOR
+Token 88: TOKEN VALUE: 'remainderfive'
+line number: 17 TOKEN TYPE: IDENTIFIER
+Token 89: TOKEN VALUE: 'NEQ'
+line number: 17 TOKEN TYPE: COMPARATOR
+Token 90: TOKEN VALUE: '0'
+line number: 17 TOKEN TYPE: INT
+Token 91: TOKEN VALUE: ')'
+line number: 17 TOKEN TYPE: SEPARATOR
+Token 92: TOKEN VALUE: '{'
+line number: 17 TOKEN TYPE: SEPARATOR
+Token 93: TOKEN VALUE: 'IF'
+line number: 18 TOKEN TYPE: KEYWORD
+Token 94: TOKEN VALUE: '('
+line number: 18 TOKEN TYPE: SEPARATOR
+Token 95: TOKEN VALUE: 'remainderthree'
+line number: 18 TOKEN TYPE: IDENTIFIER
+Token 96: TOKEN VALUE: 'NEQ'
+line number: 18 TOKEN TYPE: COMPARATOR
+Token 97: TOKEN VALUE: '0'
+line number: 18 TOKEN TYPE: INT
+Token 98: TOKEN VALUE: ')'
+line number: 18 TOKEN TYPE: SEPARATOR
+Token 99: TOKEN VALUE: '{'
+line number: 18 TOKEN TYPE: SEPARATOR
+Token 100: TOKEN VALUE: 'WRITE'
+line number: 19 TOKEN TYPE: KEYWORD
+Token 101: TOKEN VALUE: '('
+line number: 19 TOKEN TYPE: SEPARATOR
+Token 102: TOKEN VALUE: 'i'
+line number: 19 TOKEN TYPE: IDENTIFIER
+Token 103: TOKEN VALUE: ','
+line number: 19 TOKEN TYPE: SEPARATOR
+Token 104: TOKEN VALUE: '2'
+line number: 19 TOKEN TYPE: INT
+Token 105: TOKEN VALUE: ')'
+line number: 19 TOKEN TYPE: SEPARATOR
+Token 106: TOKEN VALUE: ';'
+line number: 19 TOKEN TYPE: SEPARATOR
+Token 107: TOKEN VALUE: '}'
+line number: 20 TOKEN TYPE: SEPARATOR
+Token 108: TOKEN VALUE: '}'
+line number: 21 TOKEN TYPE: SEPARATOR
+Token 109: TOKEN VALUE: 'i'
+line number: 22 TOKEN TYPE: IDENTIFIER
+Token 110: TOKEN VALUE: '='
+line number: 22 TOKEN TYPE: OPERATOR
+Token 111: TOKEN VALUE: 'i'
+line number: 22 TOKEN TYPE: IDENTIFIER
+Token 112: TOKEN VALUE: '+'
+line number: 22 TOKEN TYPE: OPERATOR
+Token 113: TOKEN VALUE: '1'
+line number: 22 TOKEN TYPE: INT
+Token 114: TOKEN VALUE: ';'
+line number: 22 TOKEN TYPE: SEPARATOR
+Token 115: TOKEN VALUE: '}'
+line number: 23 TOKEN TYPE: SEPARATOR
+Token 116: TOKEN VALUE: 'EXIT'
+line number: 25 TOKEN TYPE: KEYWORD
+Token 117: TOKEN VALUE: '('
+line number: 25 TOKEN TYPE: SEPARATOR
+Token 118: TOKEN VALUE: '0'
+line number: 25 TOKEN TYPE: INT
+Token 119: TOKEN VALUE: ')'
+line number: 25 TOKEN TYPE: SEPARATOR
+Token 120: TOKEN VALUE: ';'
+line number: 25 TOKEN TYPE: SEPARATOR
+================================
+
+
+========== ALL UNIQUE LEXEMES ==========
+Lexeme 0: INT
+Lexeme 1: i
+Lexeme 2: =
+Lexeme 3: 1
+Lexeme 4: ;
+Lexeme 5: WHILE
+Lexeme 6: (
+Lexeme 7: NEQ
+Lexeme 8: 101
+Lexeme 9: )
+Lexeme 10: {
+Lexeme 11: remainderthree
+Lexeme 12: %
+Lexeme 13: 3
+Lexeme 14: remainderfive
+Lexeme 15: 5
+Lexeme 16: 
+Lexeme 17: remainderfifteen
+Lexeme 18: 15
+Lexeme 19: IF
+Lexeme 20: 0
+Lexeme 21: EQ
+Lexeme 22: WRITE
+Lexeme 23: FIZZ
+Lexeme 24: ,
+Lexeme 25: }
+Lexeme 26: BUZZ
+Lexeme 27: FIZZBUZZ
+Lexeme 28: 9
+Lexeme 29: 2
+Lexeme 30: +
+Lexeme 31: EXIT
+========================================
+

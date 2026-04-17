@@ -1,0 +1,127 @@
+
+========== TOKEN STATISTICS ==========
+Total number of tokens: 31
+Total number of unique lexemes: 18
+=======================================
+
+
+========== ALL TOKENS ==========
+Token 0: TOKEN VALUE: 'INT'
+line number: 1 TOKEN TYPE: KEYWORD
+Token 1: TOKEN VALUE: 'i'
+line number: 1 TOKEN TYPE: IDENTIFIER
+Token 2: TOKEN VALUE: '='
+line number: 1 TOKEN TYPE: OPERATOR
+Token 3: TOKEN VALUE: '0'
+line number: 1 TOKEN TYPE: INT
+Token 4: TOKEN VALUE: ';'
+line number: 1 TOKEN TYPE: SEPARATOR
+Token 5: TOKEN VALUE: 'WHILE'
+line number: 2 TOKEN TYPE: KEYWORD
+Token 6: TOKEN VALUE: '('
+line number: 2 TOKEN TYPE: SEPARATOR
+Token 7: TOKEN VALUE: 'i'
+line number: 2 TOKEN TYPE: IDENTIFIER
+Token 8: TOKEN VALUE: 'NEQ'
+line number: 2 TOKEN TYPE: COMPARATOR
+Token 9: TOKEN VALUE: '101'
+line number: 2 TOKEN TYPE: INT
+Token 10: TOKEN VALUE: ')'
+line number: 2 TOKEN TYPE: SEPARATOR
+Token 11: TOKEN VALUE: '{'
+line number: 2 TOKEN TYPE: SEPARATOR
+Token 12: TOKEN VALUE: 'WRITE'
+line number: 3 TOKEN TYPE: KEYWORD
+Token 13: TOKEN VALUE: '('
+line number: 3 TOKEN TYPE: SEPARATOR
+Token 14: TOKEN VALUE: 'i'
+line number: 3 TOKEN TYPE: IDENTIFIER
+Token 15: TOKEN VALUE: ','
+line number: 3 TOKEN TYPE: SEPARATOR
+Token 16: TOKEN VALUE: '2'
+line number: 3 TOKEN TYPE: INT
+Token 17: TOKEN VALUE: ')'
+line number: 3 TOKEN TYPE: SEPARATOR
+Token 18: TOKEN VALUE: ';'
+line number: 3 TOKEN TYPE: SEPARATOR
+Token 19: TOKEN VALUE: 'i'
+line number: 4 TOKEN TYPE: IDENTIFIER
+Token 20: TOKEN VALUE: '='
+line number: 4 TOKEN TYPE: OPERATOR
+Token 21: TOKEN VALUE: 'i'
+line number: 4 TOKEN TYPE: IDENTIFIER
+Token 22: TOKEN VALUE: '+'
+line number: 4 TOKEN TYPE: OPERATOR
+Token 23: TOKEN VALUE: '1'
+line number: 4 TOKEN TYPE: INT
+Token 24: TOKEN VALUE: ';'
+line number: 4 TOKEN TYPE: SEPARATOR
+Token 25: TOKEN VALUE: '}'
+line number: 5 TOKEN TYPE: SEPARATOR
+Token 26: TOKEN VALUE: 'EXIT'
+line number: 7 TOKEN TYPE: KEYWORD
+Token 27: TOKEN VALUE: '('
+line number: 7 TOKEN TYPE: SEPARATOR
+Token 28: TOKEN VALUE: '0'
+line number: 7 TOKEN TYPE: INT
+Token 29: TOKEN VALUE: ')'
+line number: 7 TOKEN TYPE: SEPARATOR
+Token 30: TOKEN VALUE: ';'
+line number: 7 TOKEN TYPE: SEPARATOR
+================================
+
+
+========== ALL UNIQUE LEXEMES ==========
+Lexeme 0: INT
+Lexeme 1: i
+Lexeme 2: =
+Lexeme 3: 0
+Lexeme 4: ;
+Lexeme 5: WHILE
+Lexeme 6: (
+Lexeme 7: NEQ
+Lexeme 8: 101
+Lexeme 9: )
+Lexeme 10: {
+Lexeme 11: WRITE
+Lexeme 12: ,
+Lexeme 13: 2
+Lexeme 14: +
+Lexeme 15: 1
+Lexeme 16: }
+Lexeme 17: EXIT
+========================================
+
+
+========== AST TREE ==========
+root -> PROGRAM
+  left -> INT
+    left -> i
+      left -> =
+        left -> 0
+    right -> ;
+      left -> WHILE
+        left -> (
+          left -> NEQ
+            left -> i
+            right -> 101
+          right -> )
+            left -> {
+              left -> WRITE
+                left -> i
+                right -> 2
+                  right -> ;
+                    left -> i
+                      left -> =
+                        left -> +
+                          left -> i
+                          right -> 1
+                      right -> ;
+                        right -> }
+                          right -> EXIT
+                            left -> (
+                              left -> 0
+                              right -> )
+                            right -> ;
+==============================
+

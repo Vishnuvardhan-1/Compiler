@@ -60,6 +60,33 @@ void print_ast_tree(Node *root){
   printf("==============================\n\n");
 }
 
+// File-based versions
+void print_tree_file(Node *node, int indent, char *identifier, FILE *output){
+  if(node == NULL){
+    return;
+  }
+  for(int i = 0; i < indent; i++){
+    fprintf(output, "  ");
+  }
+  fprintf(output, "%s -> ", identifier);
+  for(size_t i = 0; node->value[i] != '\0'; i++){
+    fprintf(output, "%c", node->value[i]);
+  }
+  fprintf(output, "\n");
+  if(node->left != NULL){
+    print_tree_file(node->left, indent + 1, "left", output);
+  }
+  if(node->right != NULL){
+    print_tree_file(node->right, indent + 1, "right", output);
+  }
+}
+
+void print_ast_tree_file(Node *root, FILE *output){
+  fprintf(output, "\n========== AST TREE ==========\n");
+  print_tree_file(root, 0, "root", output);
+  fprintf(output, "==============================\n\n");
+}
+
 Node *init_node(Node *node, char *value, TokenType type){
   node = malloc(sizeof(Node));
   node->value = malloc(sizeof(char) * 2);
@@ -1051,8 +1078,20 @@ Node *parser(Token *tokens){
           current = create_variables(current_token, current);
         } else if(strcmp(current_token->value, "IF") == 0){
           current = create_if_statement(current_token, current);
+          // Skip tokens until we find the opening {
+          while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, "{") == 0)){
+            current_token++;
+          }
+          // Back up one so main loop's current_token++ moves to {
+          current_token--;
         } else if(strcmp(current_token->value, "WHILE") == 0){
           current = create_if_statement(current_token, current);
+          // Skip tokens until we find the opening {
+          while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, "{") == 0)){
+            current_token++;
+          }
+          // Back up one so main loop's current_token++ moves to {
+          current_token--;
         } else if(strcmp(current_token->value, "FOR") == 0){
           current = create_for_statement(current_token, current);
           // Skip all tokens until we find the opening {

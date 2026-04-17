@@ -30,5 +30,9 @@ int count_lexemes(Token *tokens);
 void print_token_stats(Token *tokens);
 void print_all_tokens(Token *tokens);
 void print_all_lexemes(Token *tokens);
+// File-based versions
+void print_token_stats_file(Token *tokens, FILE *file);
+void print_all_tokens_file(Token *tokens, FILE *file);
+void print_all_lexemes_file(Token *tokens, FILE *file);
 
 #endif

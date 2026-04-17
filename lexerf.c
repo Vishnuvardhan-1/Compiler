@@ -356,4 +356,69 @@ void print_all_lexemes(Token *tokens) {
   free(unique_lexemes);
 }
 
+// File-based versions for outputting to files
+void print_token_stats_file(Token *tokens, FILE *output) {
+  int token_count = count_tokens(tokens);
+  int lexeme_count = count_lexemes(tokens);
+  
+  fprintf(output, "\n========== TOKEN STATISTICS ==========\n");
+  fprintf(output, "Total number of tokens: %d\n", token_count);
+  fprintf(output, "Total number of unique lexemes: %d\n", lexeme_count);
+  fprintf(output, "=======================================\n\n");
+}
+
+void print_all_tokens_file(Token *tokens, FILE *output) {
+  fprintf(output, "\n========== ALL TOKENS ==========\n");
+  for(int i = 0; tokens[i].type != END_OF_TOKENS; i++){
+    fprintf(output, "Token %d: TOKEN VALUE: '%s'\n", i, tokens[i].value);
+    fprintf(output, "line number: %zu TOKEN TYPE: ", tokens[i].line_num);
+    
+    // Print token type
+    switch(tokens[i].type){
+      case KEYWORD: fprintf(output, "KEYWORD"); break;
+      case IDENTIFIER: fprintf(output, "IDENTIFIER"); break;
+      case INT: fprintf(output, "INT"); break;
+      case STRING: fprintf(output, "STRING"); break;
+      case OPERATOR: fprintf(output, "OPERATOR"); break;
+      case SEPARATOR: fprintf(output, "SEPARATOR"); break;
+      case COMP: fprintf(output, "COMPARATOR"); break;
+      default: fprintf(output, "UNKNOWN"); break;
+    }
+    fprintf(output, "\n");
+  }
+  fprintf(output, "================================\n\n");
+}
+
+void print_all_lexemes_file(Token *tokens, FILE *output) {
+  int unique_count = 0;
+  int max_tokens = count_tokens(tokens);
+  
+  // Create array to track unique lexeme values
+  char **unique_lexemes = malloc(sizeof(char *) * (max_tokens + 1));
+  
+  for (int i = 0; tokens[i].type != END_OF_TOKENS; i++) {
+    int found = 0;
+    // Check if this lexeme value is already in our unique list
+    for (int j = 0; j < unique_count; j++) {
+      if (strcmp(tokens[i].value, unique_lexemes[j]) == 0) {
+        found = 1;
+        break;
+      }
+    }
+    // If not found, add it to the unique list
+    if (!found) {
+      unique_lexemes[unique_count] = tokens[i].value;
+      unique_count++;
+    }
+  }
+  
+  fprintf(output, "\n========== ALL UNIQUE LEXEMES ==========\n");
+  for(int i = 0; i < unique_count; i++){
+    fprintf(output, "Lexeme %d: %s\n", i, unique_lexemes[i]);
+  }
+  fprintf(output, "========================================\n\n");
+  
+  free(unique_lexemes);
+}
+
 

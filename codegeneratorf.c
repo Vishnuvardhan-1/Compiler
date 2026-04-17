@@ -514,8 +514,17 @@ void traverse_tree(Node *node, int is_left, FILE *file, int syscall_number){
     push("rax", file);
   }
   if(node->type == IDENTIFIER){
-    // Check if this is a function call (node->left contains arguments, node->right is semicolon)
+    // Check if this is a function call (WRITE, EXIT, etc.) - not a variable assignment
+    // Function calls have specific keywords, variable assignments have = operator
+    int is_function_call = 0;
     if(node->left != NULL && node->right != NULL && strcmp(node->right->value, ";") == 0){
+      // Check if it's a known function (WRITE, etc.)
+      if(strcmp(node->value, "WRITE") == 0 || strcmp(node->value, "READ") == 0){
+        is_function_call = 1;
+      }
+    }
+    
+    if(is_function_call){
       // This is a function call
       Node *arg = node->left;
       int arg_count = 0;
