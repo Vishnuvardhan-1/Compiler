@@ -39,15 +39,25 @@ void print_tree(Node *node, int indent, char *identifier){
     return;
   }
   for(int i = 0; i < indent; i++){
-    printf(" ");
+    printf("  ");
   }
   printf("%s -> ", identifier);
   for(size_t i = 0; node->value[i] != '\0'; i++){
     printf("%c", node->value[i]);
   }
   printf("\n");
-  print_tree(node->left, indent + 1, "left");
-  print_tree(node->right, indent + 1, "right");
+  if(node->left != NULL){
+    print_tree(node->left, indent + 1, "left");
+  }
+  if(node->right != NULL){
+    print_tree(node->right, indent + 1, "right");
+  }
+}
+
+void print_ast_tree(Node *root){
+  printf("\n========== AST TREE ==========\n");
+  print_tree(root, 0, "root");
+  printf("==============================\n\n");
 }
 
 Node *init_node(Node *node, char *value, TokenType type){
@@ -60,8 +70,8 @@ Node *init_node(Node *node, char *value, TokenType type){
   return node;
 }
 
-void print_error(char *error_type, size_t line_number){
-  printf("ERROR: %s on line number: %zu\n", error_type, line_number);
+void print_error(char *error_type){
+  printf("ERROR: %s\n", error_type);
   exit(1);
 }
 
@@ -151,7 +161,7 @@ Node *handle_exit_syscall(Node *root, Token *current_token, Node *current){
     current = exit_node;
     current_token++;
     if(current_token->type == END_OF_TOKENS){
-      print_error("Invalid Syntax on OPEN", current_token->line_num);
+      print_error("Invalid Syntax on OPEN");
     }
     if(strcmp(current_token->value, "(") == 0 && current_token->type == SEPARATOR){
       Node *open_paren_node = malloc(sizeof(Node));
@@ -159,7 +169,7 @@ Node *handle_exit_syscall(Node *root, Token *current_token, Node *current){
       current->left = open_paren_node;
       current_token++;
       if(current_token->type == END_OF_TOKENS){
-        print_error("Invalid Syntax on INT", current_token->line_num);
+        print_error("Invalid Syntax on INT");
       }
       if(current_token->type == INT || current_token->type == IDENTIFIER){
         current_token++;
@@ -174,7 +184,7 @@ Node *handle_exit_syscall(Node *root, Token *current_token, Node *current){
         }
         current_token++;
         if(current_token->type == END_OF_TOKENS){
-          print_error("Invalid Syntax on cLOSE", current_token->line_num);
+          print_error("Invalid Syntax on cLOSE");
         }
         if(strcmp(current_token->value, ")") == 0 && current_token->type == SEPARATOR && current_token->type != END_OF_TOKENS){
           Node *close_paren_node = malloc(sizeof(Node));
@@ -182,7 +192,7 @@ Node *handle_exit_syscall(Node *root, Token *current_token, Node *current){
           current->left->right = close_paren_node;
           current_token++;
           if(current_token->type == END_OF_TOKENS){
-            print_error("Invalid Syntax on SEMI", current_token->line_num);
+            print_error("Invalid Syntax on SEMI");
           }
           if(strcmp(current_token->value, ";") == 0 && current_token->type == SEPARATOR){
             Node *semi_node = malloc(sizeof(Node));
@@ -190,23 +200,23 @@ Node *handle_exit_syscall(Node *root, Token *current_token, Node *current){
             current->right = semi_node;
             current = semi_node;
           } else {
-            print_error("Invalid Syntax on SEMI", current_token->line_num);
+            print_error("Invalid Syntax on SEMI");
           }
         } else {
-            print_error("Invalid Syntax on CLOSE", current_token->line_num);
+            print_error("Invalid Syntax on CLOSE");
         }
       } else {
-        print_error("Invalid Syntax INT", current_token->line_num);
+        print_error("Invalid Syntax INT");
       }
   } else {
-    print_error("Invalid Syntax OPEN", current_token->line_num);
+    print_error("Invalid Syntax OPEN");
   }
   return current;
 }
 
 void handle_token_errors(char *error_text, Token *current_token, TokenType type){
   if(current_token->type == END_OF_TOKENS || current_token->type != type){
-    print_error(error_text, current_token->line_num);
+    print_error(error_text);
   }
 }
 
@@ -221,7 +231,7 @@ Node *create_variable_reusage(Token *current_token, Node *current){
 
   if(current_token->type == OPERATOR){
     if(strcmp(current_token->value, "=") != 0){
-      print_error("Invalid Variable Syntax on =", current_token->line_num);
+      print_error("Invalid Variable Syntax on =");
     }
     Node *equals_node = malloc(sizeof(Node));
     equals_node = init_node(equals_node, current_token->value, OPERATOR);
@@ -230,7 +240,7 @@ Node *create_variable_reusage(Token *current_token, Node *current){
     current_token++;
   }
   if(current_token->type == END_OF_TOKENS || (current_token->type != INT && current_token->type != IDENTIFIER)){
-    print_error("Invalid Syntax After Equals", current_token->line_num);
+    print_error("Invalid Syntax After Equals");
   }
 
   current_token++;
@@ -253,7 +263,7 @@ Node *create_variable_reusage(Token *current_token, Node *current){
       current_token++;
       current_token++;
     } else {
-      print_error("ERROR: Expected IDENTIFIER or INT", current_token->line_num);
+      print_error("ERROR: Expected IDENTIFIER or INT");
     }
     current_token++;
 
@@ -276,7 +286,7 @@ Node *create_variable_reusage(Token *current_token, Node *current){
           identifier_node = init_node(identifier_node, current_token->value, IDENTIFIER);
           current->left = identifier_node;
         } else {
-          printf("ERROR: Unexpected Token\n", current_token->line_num);
+          printf("ERROR: Unexpected Token\n");
           exit(1);
         }
         current_token++;
@@ -370,7 +380,7 @@ Node *create_variables(Token *current_token, Node *current){
 
   if(current_token->type == OPERATOR){
     if(strcmp(current_token->value, "=") != 0){
-      print_error("Invalid Variable Syntax on =", current_token->line_num);
+      print_error("Invalid Variable Syntax on =");
     }
     Node *equals_node = malloc(sizeof(Node));
     equals_node = init_node(equals_node, current_token->value, OPERATOR);
@@ -379,7 +389,7 @@ Node *create_variables(Token *current_token, Node *current){
     current_token++;
   }
   if(current_token->type == END_OF_TOKENS || (current_token->type != INT && current_token->type != IDENTIFIER)){
-    print_error("Invalid Syntax After Equals", current_token->line_num);
+    print_error("Invalid Syntax After Equals");
   }
 
   current_token++;
@@ -402,7 +412,7 @@ Node *create_variables(Token *current_token, Node *current){
       current_token++;
       current_token++;
     } else {
-      print_error("ERROR: Expected IDENTIFIER or INT", current_token->line_num);
+      print_error("ERROR: Expected IDENTIFIER or INT");
     }
     current_token++;
 
@@ -704,6 +714,82 @@ Node *create_if_statement(Token *current_token, Node *current){
   return current;
 }
 
+Node *create_for_statement(Token *current_token, Node *current){
+  // for(int i = 0; i neq 10; i = i + 1) - parse like IF/WHILE for now
+  
+  Node *for_node = malloc(sizeof(Node));
+  for_node = init_node(for_node, current_token->value, current_token->type);
+  current->left = for_node;
+  current = for_node;
+  current_token++; // Skip "FOR"
+
+  // Expect (
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, "(") != 0){
+    print_error("ERROR: Expected ( in for");
+  }
+
+  Node *open_paren_node = malloc(sizeof(Node));
+  open_paren_node = init_node(open_paren_node, current_token->value, SEPARATOR);
+  current->left = open_paren_node;
+  current = open_paren_node;
+
+  // Skip tokens until we find the condition part
+  // Skip INIT: int i = 0;
+  current_token++;
+  while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, ";") == 0)){
+    current_token++;
+  }
+  if(current_token->type != SEPARATOR){
+    print_error("ERROR: Expected ; in for loop");
+  }
+  current_token++; // Skip ;
+
+  // Now parse CONDITION: i neq 10
+  if(current_token->type != IDENTIFIER){
+    print_error("ERROR: Expected identifier in for condition");
+  }
+
+  Node *cond_var = malloc(sizeof(Node));
+  cond_var = init_node(cond_var, current_token->value, IDENTIFIER);
+  open_paren_node->left = cond_var;
+  current = cond_var;
+  current_token++;
+
+  if(current_token->type != COMP){
+    print_error("ERROR: Expected comparator in for condition");
+  }
+
+  Node *comp_node = malloc(sizeof(Node));
+  comp_node = init_node(comp_node, current_token->value, COMP);
+  cond_var->left = comp_node;
+  current_token++;
+
+  if(current_token->type != INT){
+    print_error("ERROR: Expected value in for condition");
+  }
+
+  Node *cond_val = malloc(sizeof(Node));
+  cond_val = init_node(cond_val, current_token->value, current_token->type);
+  comp_node->left = cond_val;
+  current_token++;
+
+  // Skip until closing )
+  while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, ")") == 0)){
+    current_token++;
+  }
+
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, ")") != 0){
+    print_error("ERROR: Expected ) in for");
+  }
+
+  Node *close_paren_node = malloc(sizeof(Node));
+  close_paren_node = init_node(close_paren_node, ")", SEPARATOR);
+  open_paren_node->right = close_paren_node;
+  current = close_paren_node;
+
+  return current;
+}
+
 Node *handle_write_node(Token *current_token, Node *current){
   Node *write_node = NULL;
   write_node = init_node(write_node, current_token->value, current_token->type);
@@ -740,7 +826,7 @@ Node *handle_write_node(Token *current_token, Node *current){
   current_token++;
 
   if(strcmp(current_token->value, ";") != 0){
-    print_error("ERROR: Expected ;", current_token->line_num);
+    print_error("ERROR: Expected ;");
   }
 
 
@@ -748,6 +834,196 @@ Node *handle_write_node(Token *current_token, Node *current){
   semi_node = init_node(semi_node, current_token->value, current_token->type);
   number_node->right = semi_node; 
   current = semi_node;
+  return current;
+}
+
+Node *handle_return_statement(Token *current_token, Node *current){
+  Node *return_node = malloc(sizeof(Node));
+  return_node = init_node(return_node, current_token->value, KEYWORD);
+  current->left = return_node;
+  current = return_node;
+  current_token++;
+  
+  if(current_token->type == END_OF_TOKENS){
+    print_error("Invalid return statement");
+  }
+  
+  // Handle return value
+  if(current_token->type == INT){
+    Node *expr_node = malloc(sizeof(Node));
+    expr_node = init_node(expr_node, current_token->value, INT);
+    current->left = expr_node;
+    current = expr_node;
+  } else if(current_token->type == IDENTIFIER){
+    Node *identifier_node = malloc(sizeof(Node));
+    identifier_node = init_node(identifier_node, current_token->value, IDENTIFIER);
+    current->left = identifier_node;
+    current = identifier_node;
+  }
+  
+  current_token++;
+  if(current_token->type == OPERATOR && (strcmp(current_token->value, "+") == 0 || 
+     strcmp(current_token->value, "-") == 0 || strcmp(current_token->value, "*") == 0 || 
+     strcmp(current_token->value, "/") == 0 || strcmp(current_token->value, "%") == 0)){
+    current_token = generate_operation_nodes(current_token, return_node);
+  }
+  
+  current_token++;
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, ";") != 0){
+    print_error("Invalid return statement - expected ;");
+  }
+  
+  Node *semi_node = malloc(sizeof(Node));
+  semi_node = init_node(semi_node, ";", SEPARATOR);
+  current->right = semi_node;
+  current = semi_node;
+  
+  return current;
+}
+
+Node *parse_function_parameters(Token *current_token){
+  // Parse function parameters: (int a, int b, ...)
+  // Returns a node representing the parameter list
+  Node *param_list = NULL;
+  Node *current_param = NULL;
+  
+  if(strcmp(current_token->value, ")") == 0){
+    // No parameters
+    return NULL;
+  }
+  
+  while(strcmp(current_token->value, ")") != 0 && current_token->type != END_OF_TOKENS){
+    if(strcmp(current_token->value, "INT") == 0){
+      current_token++;
+      if(current_token->type != IDENTIFIER){
+        print_error("Invalid parameter - expected identifier");
+      }
+      
+      Node *param_node = malloc(sizeof(Node));
+      param_node = init_node(param_node, current_token->value, IDENTIFIER);
+      
+      if(param_list == NULL){
+        param_list = param_node;
+        current_param = param_node;
+      } else {
+        current_param->right = param_node;
+        current_param = param_node;
+      }
+      
+      current_token++;
+      if(strcmp(current_token->value, ",") == 0){
+        current_token++;
+      }
+    } else {
+      current_token++;
+    }
+  }
+  
+  return param_list;
+}
+
+Node *handle_function_definition(Token *current_token, Node *current){
+  // func int func_name(int a, int b) { ... }
+  Node *func_node = malloc(sizeof(Node));
+  func_node = init_node(func_node, "FUNC", KEYWORD);
+  current->left = func_node;
+  current = func_node;
+  current_token++; // Skip "FUNC"
+  
+  // Get return type (int, etc.)
+  if(current_token->type != KEYWORD || strcmp(current_token->value, "INT") != 0){
+    print_error("Invalid function definition - expected int return type");
+  }
+  
+  Node *return_type = malloc(sizeof(Node));
+  return_type = init_node(return_type, "INT", KEYWORD);
+  current->left = return_type;
+  current = return_type;
+  current_token++;
+  
+  // Get function name
+  if(current_token->type != IDENTIFIER){
+    print_error("Invalid function definition - expected function name");
+  }
+  
+  Node *func_name = malloc(sizeof(Node));
+  func_name = init_node(func_name, current_token->value, IDENTIFIER);
+  return_type->left = func_name;
+  current = func_name;
+  current_token++;
+  
+  // Expect (
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, "(") != 0){
+    print_error("Invalid function definition - expected (");
+  }
+  current_token++;
+  
+  // Skip parameters for now - just scan to the closing )
+  while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, ")") == 0)){
+    current_token++;
+  }
+  current_token++; // Skip )
+  
+  // Now we should be at {
+  // The parser's main loop will handle the { } block
+  current_token--; // Back up so main loop can process the next token
+  
+  return current;
+}
+
+Node *handle_function_call(Token *current_token, Node *current){
+  // func_name(arg1, arg2, ...)
+  Node *call_node = malloc(sizeof(Node));
+  call_node = init_node(call_node, current_token->value, IDENTIFIER);
+  current->left = call_node;
+  current = call_node;
+  current_token++;
+  
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, "(") != 0){
+    print_error("Invalid function call - expected (");
+  }
+  current_token++;
+  
+  Node *args = NULL;
+  Node *current_arg = NULL;
+  
+  // Parse arguments
+  while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, ")") == 0)){
+    if(current_token->type == INT || current_token->type == IDENTIFIER){
+      Node *arg_node = malloc(sizeof(Node));
+      arg_node = init_node(arg_node, current_token->value, current_token->type);
+      
+      if(args == NULL){
+        args = arg_node;
+        current_arg = arg_node;
+      } else {
+        current_arg->right = arg_node;
+        current_arg = arg_node;
+      }
+    }
+    current_token++;
+    if(strcmp(current_token->value, ",") == 0){
+      current_token++;
+    }
+  }
+  
+  call_node->left = args;
+  
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, ")") != 0){
+    print_error("Invalid function call - expected )");
+  }
+  current_token++;
+  
+  // Expect ;
+  if(current_token->type != SEPARATOR || strcmp(current_token->value, ";") != 0){
+    print_error("Invalid function call - expected ;");
+  }
+  
+  Node *semi_node = malloc(sizeof(Node));
+  semi_node = init_node(semi_node, ";", SEPARATOR);
+  call_node->right = semi_node;
+  current = semi_node;
+  
   return current;
 }
 
@@ -777,8 +1053,21 @@ Node *parser(Token *tokens){
           current = create_if_statement(current_token, current);
         } else if(strcmp(current_token->value, "WHILE") == 0){
           current = create_if_statement(current_token, current);
+        } else if(strcmp(current_token->value, "FOR") == 0){
+          current = create_for_statement(current_token, current);
+          // Skip all tokens until we find the opening {
+          // FOR has tokens: for ( init ; cond ; incr )
+          while(current_token->type != END_OF_TOKENS && !(current_token->type == SEPARATOR && strcmp(current_token->value, "{") == 0)){
+            current_token++;
+          }
+          // Back up one so main loop's current_token++ moves to {
+          current_token--;
         } else if(strcmp(current_token->value, "WRITE") == 0){
           current = handle_write_node(current_token, current);
+        } else if(strcmp(current_token->value, "FUNC") == 0){
+          current = handle_function_definition(current_token, current);
+        } else if(strcmp(current_token->value, "RETURN") == 0){
+          current = handle_return_statement(current_token, current);
         }
         break;
       case SEPARATOR:
@@ -810,7 +1099,14 @@ Node *parser(Token *tokens){
         current_token--;
         if(current_token->type == SEPARATOR && ((strcmp(current_token->value, ";") == 0) || (strcmp(current_token->value, "}") == 0) || (strcmp(current_token->value, "{") == 0))){
           current_token++;
-          current = create_variable_reusage(current_token, current);
+          // Check if it's a function call
+          Token *lookahead = current_token;
+          lookahead++;
+          if(lookahead->type == SEPARATOR && strcmp(lookahead->value, "(") == 0){
+            current = handle_function_call(current_token, current);
+          } else {
+            current = create_variable_reusage(current_token, current);
+          }
         } else {
           current_token++;
         }

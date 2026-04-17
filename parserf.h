@@ -10,6 +10,7 @@ typedef struct Node{
 
 Node *parser(Token *tokens);
 void print_tree(Node *node, int indent, char *identifier);
+void print_ast_tree(Node *root);
 Node *init_node(Node *node, char *value, TokenType type);
 void print_error(char *error_type);
 

@@ -25,5 +25,10 @@ Token *generate_number(char *current, int *current_index);
 Token *generate_keyword(char *current, int *current_index);
 Token *generate_separator_or_operator(char *current, int *current_index, TokenType type);
 Token *lexer(FILE *file);
+int count_tokens(Token *tokens);
+int count_lexemes(Token *tokens);
+void print_token_stats(Token *tokens);
+void print_all_tokens(Token *tokens);
+void print_all_lexemes(Token *tokens);
 
 #endif

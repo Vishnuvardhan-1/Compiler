@@ -21,7 +21,7 @@ typedef struct {
   size_t line_num;
 } Token;
 
-size_t line_number = 0;
+size_t line_number = 1;
 
 void print_token(Token token){
   printf("TOKEN VALUE: ");
@@ -107,9 +107,18 @@ Token *generate_keyword_or_identifier(char *current, int *current_index){
   } else if(strcmp(keyword, "while") == 0){
     token->type = KEYWORD;
     token->value = "WHILE";
+  } else if(strcmp(keyword, "for") == 0){
+    token->type = KEYWORD;
+    token->value = "FOR";
   } else if(strcmp(keyword, "write") == 0){
     token->type = KEYWORD;
     token->value = "WRITE";
+  } else if(strcmp(keyword, "func") == 0){
+    token->type = KEYWORD;
+    token->value = "FUNC";
+  } else if(strcmp(keyword, "return") == 0){
+    token->type = KEYWORD;
+    token->value = "RETURN";
   } else if(strcmp(keyword, "eq") == 0){
     token->type = COMP;
     token->value = "EQ";
@@ -259,6 +268,92 @@ Token *lexer(FILE *file){
   tokens[tokens_index].value = '\0';
   tokens[tokens_index].type = END_OF_TOKENS;
   return tokens;
+}
+
+int count_tokens(Token *tokens) {
+  int count = 0;
+  for (int i = 0; tokens[i].type != END_OF_TOKENS; i++) {
+    count++;
+  }
+  return count;
+}
+
+int count_lexemes(Token *tokens) {
+  int unique_count = 0;
+  int max_tokens = count_tokens(tokens);
+  
+  // Create array to track unique lexeme values
+  char **unique_lexemes = malloc(sizeof(char *) * (max_tokens + 1));
+  
+  for (int i = 0; tokens[i].type != END_OF_TOKENS; i++) {
+    int found = 0;
+    // Check if this lexeme value is already in our unique list
+    for (int j = 0; j < unique_count; j++) {
+      if (strcmp(tokens[i].value, unique_lexemes[j]) == 0) {
+        found = 1;
+        break;
+      }
+    }
+    // If not found, add it to the unique list
+    if (!found) {
+      unique_lexemes[unique_count] = tokens[i].value;
+      unique_count++;
+    }
+  }
+  
+  free(unique_lexemes);
+  return unique_count;
+}
+
+void print_token_stats(Token *tokens) {
+  int token_count = count_tokens(tokens);
+  int lexeme_count = count_lexemes(tokens);
+  
+  printf("\n========== TOKEN STATISTICS ==========\n");
+  printf("Total number of tokens: %d\n", token_count);
+  printf("Total number of unique lexemes: %d\n", lexeme_count);
+  printf("=======================================\n\n");
+}
+
+void print_all_tokens(Token *tokens) {
+  printf("\n========== ALL TOKENS ==========\n");
+  for(int i = 0; tokens[i].type != END_OF_TOKENS; i++){
+    printf("Token %d: ", i);
+    print_token(tokens[i]);
+  }
+  printf("================================\n\n");
+}
+
+void print_all_lexemes(Token *tokens) {
+  int unique_count = 0;
+  int max_tokens = count_tokens(tokens);
+  
+  // Create array to track unique lexeme values
+  char **unique_lexemes = malloc(sizeof(char *) * (max_tokens + 1));
+  
+  for (int i = 0; tokens[i].type != END_OF_TOKENS; i++) {
+    int found = 0;
+    // Check if this lexeme value is already in our unique list
+    for (int j = 0; j < unique_count; j++) {
+      if (strcmp(tokens[i].value, unique_lexemes[j]) == 0) {
+        found = 1;
+        break;
+      }
+    }
+    // If not found, add it to the unique list
+    if (!found) {
+      unique_lexemes[unique_count] = tokens[i].value;
+      unique_count++;
+    }
+  }
+  
+  printf("\n========== ALL UNIQUE LEXEMES ==========\n");
+  for(int i = 0; i < unique_count; i++){
+    printf("Lexeme %d: %s\n", i, unique_lexemes[i]);
+  }
+  printf("========================================\n\n");
+  
+  free(unique_lexemes);
 }
 
 

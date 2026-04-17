@@ -1,0 +1,10 @@
+int i=5;
+int remainderthree = i % 3;
+int remainderfive = i % 5;
+if(remainderthree eq 0){
+      write("Divisible by 3", 15);
+}
+if(remainderfive eq 0){
+      write("Divsible by 5", 15);
+}
+exit(0);

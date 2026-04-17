@@ -25,6 +25,18 @@ size_t current_stack_size[MAX_STACK_SIZE_SIZE];
 const unsigned initial_size = 100;
 struct hashmap_s hashmap;
 
+// FOR loop increment storage
+char *for_increment_var[MAX_STACK_SIZE_SIZE];
+char *for_increment_oper[MAX_STACK_SIZE_SIZE];
+char *for_increment_value[MAX_STACK_SIZE_SIZE];
+
+// FOR loop initialization/condition info
+char *for_init_var[MAX_STACK_SIZE_SIZE];
+char *for_init_val[MAX_STACK_SIZE_SIZE];
+char *for_cond_var[MAX_STACK_SIZE_SIZE];
+char *for_cond_comp[MAX_STACK_SIZE_SIZE];
+char *for_cond_val[MAX_STACK_SIZE_SIZE];
+
 typedef enum{
   ADD,
   SUB,
@@ -354,6 +366,69 @@ void traverse_tree(Node *node, int is_left, FILE *file, int syscall_number){
       exit(1);
     }
     node->left->left = NULL;
+  } else if(strcmp(node->value, "FOR") == 0){
+    // FOR loop: simplified - just treat like WHILE with the condition
+    curly_stack_push("F");
+    
+    // Extract condition from tree: FOR -> ( -> identifier -> comparator -> value
+    Node *open_paren = node->left;
+    if(!open_paren){
+      printf("ERROR: FOR missing parenthesis node\n");
+      exit(1);
+    }
+    
+    Node *cond_var_node = open_paren->left;  // identifier (e.g., "i")
+    if(!cond_var_node){
+      printf("ERROR: FOR missing condition variable\n");
+      exit(1);
+    }
+    
+    // For now, handle static for loop with init
+    // Manually initialize loop variable to 0
+    mov("rax", "0", file);
+    size_t initial_stack_size = stack_size;
+    push("rax", file);
+    
+    // Store variable in hashmap with relative offset from rsp
+    // Variable is now at [rsp + 0], so store the stack depth
+    char *loop_var_name = cond_var_node->value;
+    size_t *var_location = malloc(sizeof(size_t));
+    *var_location = stack_size;  // Store current stack size
+    hashmap_put(&hashmap, loop_var_name, strlen(loop_var_name), var_location);
+    
+    // Store for increment at the curly_count index where { will be
+    int next_curly_idx = curly_count + 1;
+    for_increment_var[next_curly_idx] = loop_var_name;
+    for_increment_oper[next_curly_idx] = "+";
+    for_increment_value[next_curly_idx] = "1";
+    
+    // CREATE LOOP LABEL
+    create_loop_label(file);
+    
+    // CHECK CONDITION
+    Node *comp_node = cond_var_node->left;
+    Node *cond_val_node = comp_node ? comp_node->left : NULL;
+    
+    if(comp_node && cond_val_node){
+      // At this point stack has only the loop variable, stack_size should match var_location
+      // Load variable value - it should be at [rsp] since it's at top of stack
+      fprintf(file, "  mov rax, QWORD [rsp]\n");  // Load variable directly
+      push("rax", file);
+      
+      // Load comparison value into rbx
+      mov_if_var_or_not("rbx", cond_val_node, file);
+      push("rbx", file);
+      
+      pop("rbx", file);
+      pop("rax", file);
+      fprintf(file, "  cmp rax, rbx\n");
+      
+      // Jump if condition false
+      if_label(file, comp_node->value, curly_count);
+    }
+    
+    node->left->left = NULL;
+
   } else if(strcmp(node->value, "WRITE") == 0){
     char *text = malloc(sizeof(char) * 8);
     char *identifier = malloc(sizeof(char)*8);
@@ -389,6 +464,39 @@ void traverse_tree(Node *node, int is_left, FILE *file, int syscall_number){
     tmp = node->right->right;
     node->right = NULL;
     node = tmp;
+  } else if(strcmp(node->value, "FUNC") == 0){
+    // Function definition: FUNC -> INT -> func_name -> params
+    Node *return_type = node->left;
+    Node *func_name_node = return_type->left;
+    
+    if(func_name_node && func_name_node->type == IDENTIFIER){
+      // Emit function label
+      fprintf(file, "\n%s:\n", func_name_node->value);
+      fprintf(file, "  push rbp\n");
+      fprintf(file, "  mov rbp, rsp\n");
+    }
+    node->left = NULL;
+  } else if(strcmp(node->value, "RETURN") == 0){
+    // Return statement
+    if(node->left){
+      if(node->left->type == INT){
+        fprintf(file, "  mov rax, %s\n", node->left->value);
+      } else if(node->left->type == IDENTIFIER){
+        size_t *var_value = hashmap_get(&hashmap, node->left->value, strlen(node->left->value));
+        if(var_value != NULL){
+          push_var(*var_value, node->left->value, file);
+          pop("rax", file);
+        } else {
+          fprintf(file, "  mov rax, 0\n");
+        }
+      }
+    } else {
+      fprintf(file, "  mov rax, 0\n");
+    }
+    fprintf(file, "  mov rsp, rbp\n");
+    fprintf(file, "  pop rbp\n");
+    fprintf(file, "  ret\n");
+    node->left = NULL;
   }
 
   if(strcmp(node->value, "(") == 0){
@@ -406,19 +514,41 @@ void traverse_tree(Node *node, int is_left, FILE *file, int syscall_number){
     push("rax", file);
   }
   if(node->type == IDENTIFIER){
-    if(syscall_number == 60){
-       size_t *var_value = malloc(sizeof(size_t));
-       var_value = hashmap_get(&hashmap, node->value, strlen(node->value));
-       if(var_value == NULL){
-         printf("ERROR: Not Declared in current scope: %s\n", node->value);
-         exit(1);
-       } else {
-       }
-       push_var(*var_value, node->value, file);
-       pop("rdi", file);
-       fprintf(file, "  mov rax, %d\n", syscall_number);
-       fprintf(file, "  syscall\n");
-       syscall_number = 0;
+    // Check if this is a function call (node->left contains arguments, node->right is semicolon)
+    if(node->left != NULL && node->right != NULL && strcmp(node->right->value, ";") == 0){
+      // This is a function call
+      Node *arg = node->left;
+      int arg_count = 0;
+      
+      // Push arguments (right to left, following x64 calling convention)
+      while(arg != NULL){
+        if(arg->type == INT){
+          fprintf(file, "  mov rdi, %s\n", arg->value);
+        } else if(arg->type == IDENTIFIER){
+          size_t *var_value = hashmap_get(&hashmap, arg->value, strlen(arg->value));
+          if(var_value != NULL){
+            fprintf(file, "  mov rdi, QWORD [rsp + %zu]\n", (stack_size - *var_value) * 8);
+          }
+        }
+        arg = arg->right;
+        arg_count++;
+      }
+      
+      // Emit function call
+      fprintf(file, "  call %s\n", node->value);
+    } else if(syscall_number == 60){
+      size_t *var_value = malloc(sizeof(size_t));
+      var_value = hashmap_get(&hashmap, node->value, strlen(node->value));
+      if(var_value == NULL){
+        printf("ERROR: Not Declared in current scope: %s\n", node->value);
+        exit(1);
+      } else {
+      }
+      push_var(*var_value, node->value, file);
+      pop("rdi", file);
+      fprintf(file, "  mov rax, %d\n", syscall_number);
+      fprintf(file, "  syscall\n");
+      syscall_number = 0;
     } else {
       if(hashmap_get(&hashmap, node->value, strlen(node->value)) == NULL){
         printf("ERROR: Variable %s is not declared in current scope\n", node->value);
@@ -471,6 +601,33 @@ void traverse_tree(Node *node, int is_left, FILE *file, int syscall_number){
       create_label(file, atoi(current_curly)-1);
       global_curly = atoi(current_curly);
     } else if(next_curly[0] == 'W'){
+      create_end_loop(file);
+      create_label(file, atoi(current_curly)-1);
+      global_curly = atoi(current_curly);
+    } else if(next_curly[0] == 'F'){
+      // For FOR loops, execute increment before jumping back
+      int for_loop_num = atoi(current_curly);
+      if(for_increment_var[for_loop_num] != NULL && for_increment_oper[for_loop_num] && for_increment_value[for_loop_num]){
+        // Load loop variable from stack (it's at base of stack for this scope)
+        fprintf(file, "  mov rax, QWORD [rsp]\n");
+        
+        // Apply operation
+        if(strcmp(for_increment_oper[for_loop_num], "+") == 0){
+          fprintf(file, "  add rax, %s\n", for_increment_value[for_loop_num]);
+        } else if(strcmp(for_increment_oper[for_loop_num], "-") == 0){
+          fprintf(file, "  sub rax, %s\n", for_increment_value[for_loop_num]);
+        } else if(strcmp(for_increment_oper[for_loop_num], "*") == 0){
+          fprintf(file, "  mov rbx, %s\n", for_increment_value[for_loop_num]);
+          fprintf(file, "  imul rax, rbx\n");
+        } else if(strcmp(for_increment_oper[for_loop_num], "/") == 0){
+          fprintf(file, "  mov rbx, %s\n", for_increment_value[for_loop_num]);
+          fprintf(file, "  idiv rbx\n");
+        }
+        
+        // Store updated value back
+        fprintf(file, "  mov QWORD [rsp], rax\n");
+      }
+      
       create_end_loop(file);
       create_label(file, atoi(current_curly)-1);
       global_curly = atoi(current_curly);
